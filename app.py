@@ -1,17 +1,27 @@
 import cv2
 
+MOTION_THRESHOLD = 25
+MIN_CONTOUR_AREA = 500
+DILATION_ITERATIONS = 2
+BLUR_KERNEL_SIZE = (5, 5)
 
-def detect_motion(previous_gray, current_gray):
+
+def detect_motion(
+    previous_gray,
+    current_gray,
+    threshold=MOTION_THRESHOLD,
+    min_contour_area=MIN_CONTOUR_AREA,
+):
     difference = cv2.absdiff(previous_gray, current_gray)
-    _, mask = cv2.threshold(difference, 25, 255, cv2.THRESH_BINARY)
-    mask = cv2.dilate(mask, None, iterations=2)
+    _, mask = cv2.threshold(difference, threshold, 255, cv2.THRESH_BINARY)
+    mask = cv2.dilate(mask, None, iterations=DILATION_ITERATIONS)
     contours, _ = cv2.findContours(
         mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
     )
     return [
         cv2.boundingRect(contour)
         for contour in contours
-        if cv2.contourArea(contour) >= 500
+        if cv2.contourArea(contour) >= min_contour_area
     ]
 
 
@@ -29,7 +39,7 @@ def main():
                 raise SystemExit("Could not read a frame from the webcam.")
 
             gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-            gray = cv2.GaussianBlur(gray, (5, 5), 0)
+            gray = cv2.GaussianBlur(gray, BLUR_KERNEL_SIZE, 0)
             if previous_gray is not None:
                 for x, y, width, height in detect_motion(previous_gray, gray):
                     cv2.rectangle(
