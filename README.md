@@ -8,3 +8,9 @@ python app.py
 ```
 
 The app draws green boxes around areas that moved between consecutive frames. Press `q` or close the preview window to exit.
+
+Run the automated motion-detection checks with:
+
+```sh
+python -m unittest discover -s tests -v
+```
