@@ -1,0 +1,30 @@
+import unittest
+
+import numpy as np
+
+from app import detect_motion
+
+
+class DetectMotionTests(unittest.TestCase):
+    def test_identical_frames_have_no_motion(self):
+        frame = np.zeros((100, 100), dtype=np.uint8)
+
+        self.assertEqual(detect_motion(frame, frame), [])
+
+    def test_large_changed_region_is_detected(self):
+        previous = np.zeros((100, 100), dtype=np.uint8)
+        current = previous.copy()
+        current[20:60, 30:70] = 255
+
+        self.assertEqual(detect_motion(previous, current), [(28, 18, 44, 44)])
+
+    def test_minimum_area_filters_small_changes(self):
+        previous = np.zeros((100, 100), dtype=np.uint8)
+        current = previous.copy()
+        current[10:12, 10:12] = 255
+
+        self.assertEqual(detect_motion(previous, current), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
