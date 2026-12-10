@@ -1,3 +1,5 @@
+import argparse
+
 import cv2
 
 MOTION_THRESHOLD = 25
@@ -25,13 +27,13 @@ def detect_motion(
     ]
 
 
-def main():
+def main(camera_index=0):
     window_name = "Webcam Motion Detector"
-    camera = cv2.VideoCapture(0)
+    camera = cv2.VideoCapture(camera_index)
     previous_gray = None
     try:
         if not camera.isOpened():
-            raise SystemExit("Could not open the default webcam.")
+            raise SystemExit(f"Could not open webcam {camera_index}.")
 
         while True:
             ok, frame = camera.read()
@@ -62,4 +64,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Detect motion from a webcam.")
+    parser.add_argument(
+        "--camera",
+        type=int,
+        default=0,
+        help="camera device index (default: 0)",
+    )
+    main(camera_index=parser.parse_args().camera)
