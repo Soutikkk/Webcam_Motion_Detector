@@ -42,8 +42,10 @@ def main(camera_index=0):
 
             gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
             gray = cv2.GaussianBlur(gray, BLUR_KERNEL_SIZE, 0)
+            motion_regions = []
             if previous_gray is not None:
-                for x, y, width, height in detect_motion(previous_gray, gray):
+                motion_regions = detect_motion(previous_gray, gray)
+                for x, y, width, height in motion_regions:
                     cv2.rectangle(
                         frame,
                         (x, y),
@@ -51,6 +53,16 @@ def main(camera_index=0):
                         (0, 255, 0),
                         2,
                     )
+            status = "Motion detected" if motion_regions else "No motion"
+            cv2.putText(
+                frame,
+                status,
+                (10, 30),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.8,
+                (0, 255, 0) if motion_regions else (255, 255, 255),
+                2,
+            )
             previous_gray = gray
 
             cv2.imshow(window_name, frame)
