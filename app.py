@@ -8,6 +8,13 @@ DILATION_ITERATIONS = 2
 BLUR_KERNEL_SIZE = (5, 5)
 
 
+def non_negative_int(value):
+    number = int(value)
+    if number < 0:
+        raise argparse.ArgumentTypeError("must be zero or greater")
+    return number
+
+
 def detect_motion(
     previous_gray,
     current_gray,
@@ -88,19 +95,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Detect motion from a webcam.")
     parser.add_argument(
         "--camera",
-        type=int,
+        type=non_negative_int,
         default=0,
         help="camera device index (default: 0)",
     )
     parser.add_argument(
         "--threshold",
-        type=int,
+        type=non_negative_int,
         default=MOTION_THRESHOLD,
         help="pixel difference required for motion (default: 25)",
     )
     parser.add_argument(
         "--min-area",
-        type=int,
+        type=non_negative_int,
         default=MIN_CONTOUR_AREA,
         help="minimum changed area in pixels (default: 500)",
     )
