@@ -8,6 +8,13 @@ DILATION_ITERATIONS = 2
 BLUR_KERNEL_SIZE = (5, 5)
 
 
+def positive_int(value):
+    number = int(value)
+    if number <= 0:
+        raise argparse.ArgumentTypeError("must be greater than zero")
+    return number
+
+
 def detect_motion(
     previous_gray,
     current_gray,
@@ -31,9 +38,15 @@ def main(
     camera_index=0,
     threshold=MOTION_THRESHOLD,
     min_contour_area=MIN_CONTOUR_AREA,
+    width=None,
+    height=None,
 ):
     window_name = "Webcam Motion Detector"
     camera = cv2.VideoCapture(camera_index)
+    if width is not None:
+        camera.set(cv2.CAP_PROP_FRAME_WIDTH, width)
+    if height is not None:
+        camera.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
     previous_gray = None
     try:
         if not camera.isOpened():
@@ -104,9 +117,17 @@ if __name__ == "__main__":
         default=MIN_CONTOUR_AREA,
         help="minimum changed area in pixels (default: 500)",
     )
+    parser.add_argument(
+        "--width", type=positive_int, help="requested frame width in pixels"
+    )
+    parser.add_argument(
+        "--height", type=positive_int, help="requested frame height in pixels"
+    )
     arguments = parser.parse_args()
     main(
         camera_index=arguments.camera,
         threshold=arguments.threshold,
         min_contour_area=arguments.min_area,
+        width=arguments.width,
+        height=arguments.height,
     )
