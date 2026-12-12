@@ -27,7 +27,11 @@ def detect_motion(
     ]
 
 
-def main(camera_index=0):
+def main(
+    camera_index=0,
+    threshold=MOTION_THRESHOLD,
+    min_contour_area=MIN_CONTOUR_AREA,
+):
     window_name = "Webcam Motion Detector"
     camera = cv2.VideoCapture(camera_index)
     previous_gray = None
@@ -44,7 +48,12 @@ def main(camera_index=0):
             gray = cv2.GaussianBlur(gray, BLUR_KERNEL_SIZE, 0)
             motion_regions = []
             if previous_gray is not None:
-                motion_regions = detect_motion(previous_gray, gray)
+                motion_regions = detect_motion(
+                    previous_gray,
+                    gray,
+                    threshold=threshold,
+                    min_contour_area=min_contour_area,
+                )
                 for x, y, width, height in motion_regions:
                     cv2.rectangle(
                         frame,
@@ -83,4 +92,21 @@ if __name__ == "__main__":
         default=0,
         help="camera device index (default: 0)",
     )
-    main(camera_index=parser.parse_args().camera)
+    parser.add_argument(
+        "--threshold",
+        type=int,
+        default=MOTION_THRESHOLD,
+        help="pixel difference required for motion (default: 25)",
+    )
+    parser.add_argument(
+        "--min-area",
+        type=int,
+        default=MIN_CONTOUR_AREA,
+        help="minimum changed area in pixels (default: 500)",
+    )
+    arguments = parser.parse_args()
+    main(
+        camera_index=arguments.camera,
+        threshold=arguments.threshold,
+        min_contour_area=arguments.min_area,
+    )
