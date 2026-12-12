@@ -1,8 +1,9 @@
+import argparse
 import unittest
 
 import numpy as np
 
-from app import detect_motion
+from app import detect_motion, non_negative_int
 
 
 class DetectMotionTests(unittest.TestCase):
@@ -24,6 +25,11 @@ class DetectMotionTests(unittest.TestCase):
         current[10:12, 10:12] = 255
 
         self.assertEqual(detect_motion(previous, current), [])
+
+    def test_cli_numeric_values_cannot_be_negative(self):
+        self.assertEqual(non_negative_int("0"), 0)
+        with self.assertRaises(argparse.ArgumentTypeError):
+            non_negative_int("-1")
 
 
 if __name__ == "__main__":
