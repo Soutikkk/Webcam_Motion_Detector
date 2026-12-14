@@ -1,9 +1,9 @@
-import argparse
 import unittest
+import argparse
 
 import numpy as np
 
-from app import detect_motion, positive_int
+from app import detect_motion, non_negative_int, positive_int
 
 
 class DetectMotionTests(unittest.TestCase):
@@ -30,6 +30,11 @@ class DetectMotionTests(unittest.TestCase):
         self.assertEqual(positive_int("720"), 720)
         with self.assertRaises(argparse.ArgumentTypeError):
             positive_int("0")
+
+    def test_camera_index_must_be_non_negative(self):
+        self.assertEqual(non_negative_int("2"), 2)
+        with self.assertRaises(argparse.ArgumentTypeError):
+            non_negative_int("-1")
 
 
 if __name__ == "__main__":

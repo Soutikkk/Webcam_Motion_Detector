@@ -14,6 +14,12 @@ def positive_int(value):
         raise argparse.ArgumentTypeError("must be greater than zero")
     return number
 
+def non_negative_int(value):
+    number = int(value)
+    if number < 0:
+        raise argparse.ArgumentTypeError("must be zero or greater")
+    return number
+
 
 def detect_motion(
     previous_gray,
@@ -101,7 +107,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Detect motion from a webcam.")
     parser.add_argument(
         "--camera",
-        type=int,
+        type=non_negative_int,
         default=0,
         help="camera device index (default: 0)",
     )
