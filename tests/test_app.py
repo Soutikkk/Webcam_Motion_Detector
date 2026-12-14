@@ -3,7 +3,7 @@ import argparse
 
 import numpy as np
 
-from app import detect_motion, non_negative_int
+from app import detect_motion, non_negative_int, positive_int
 
 
 class DetectMotionTests(unittest.TestCase):
@@ -25,6 +25,11 @@ class DetectMotionTests(unittest.TestCase):
         current[10:12, 10:12] = 255
 
         self.assertEqual(detect_motion(previous, current), [])
+
+    def test_resolution_must_be_positive(self):
+        self.assertEqual(positive_int("720"), 720)
+        with self.assertRaises(argparse.ArgumentTypeError):
+            positive_int("0")
 
     def test_camera_index_must_be_non_negative(self):
         self.assertEqual(non_negative_int("2"), 2)
