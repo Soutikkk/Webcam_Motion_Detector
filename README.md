@@ -11,6 +11,8 @@ python app.py --camera 1
 python app.py --threshold 35 --min-area 800
 # Show the app version
 python app.py --version
+# Request a wider, higher-resolution preview
+python app.py --width 1280 --height 720
 ```
 
 The app draws green boxes around areas that moved between consecutive frames. Press `q` or close the preview window to exit.
