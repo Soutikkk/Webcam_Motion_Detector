@@ -113,13 +113,13 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--threshold",
-        type=int,
+        type=non_negative_int,
         default=MOTION_THRESHOLD,
         help="pixel difference required for motion (default: 25)",
     )
     parser.add_argument(
         "--min-area",
-        type=int,
+        type=non_negative_int,
         default=MIN_CONTOUR_AREA,
         help="minimum changed area in pixels (default: 500)",
     )

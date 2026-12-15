@@ -1,5 +1,5 @@
-import unittest
 import argparse
+import unittest
 
 import numpy as np
 
@@ -25,6 +25,9 @@ class DetectMotionTests(unittest.TestCase):
         current[10:12, 10:12] = 255
 
         self.assertEqual(detect_motion(previous, current), [])
+
+    def test_cli_numeric_values_cannot_be_negative(self):
+        self.assertEqual(non_negative_int("0"), 0)
 
     def test_resolution_must_be_positive(self):
         self.assertEqual(positive_int("720"), 720)
