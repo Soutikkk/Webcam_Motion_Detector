@@ -9,6 +9,8 @@ python app.py
 python app.py --camera 1
 # Tune sensitivity for a noisy or low-light scene
 python app.py --threshold 35 --min-area 800
+# Show the app version
+python app.py --version
 # Request a wider, higher-resolution preview
 python app.py --width 1280 --height 720
 ```

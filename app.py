@@ -6,6 +6,7 @@ MOTION_THRESHOLD = 25
 MIN_CONTOUR_AREA = 500
 DILATION_ITERATIONS = 2
 BLUR_KERNEL_SIZE = (5, 5)
+VERSION = "1.0.0"
 
 
 def positive_int(value):
@@ -105,6 +106,9 @@ def main(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Detect motion from a webcam.")
+    parser.add_argument(
+        "--version", action="version", version=f"Webcam Motion Detector {VERSION}"
+    )
     parser.add_argument(
         "--camera",
         type=non_negative_int,

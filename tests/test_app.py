@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from app import detect_motion, non_negative_int, positive_int
+from app import VERSION, detect_motion, non_negative_int, positive_int
 
 
 class DetectMotionTests(unittest.TestCase):
@@ -38,6 +38,9 @@ class DetectMotionTests(unittest.TestCase):
         self.assertEqual(non_negative_int("2"), 2)
         with self.assertRaises(argparse.ArgumentTypeError):
             non_negative_int("-1")
+
+    def test_version_is_defined(self):
+        self.assertEqual(VERSION, "1.0.0")
 
 
 if __name__ == "__main__":
