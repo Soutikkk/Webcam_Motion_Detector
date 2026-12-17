@@ -47,6 +47,7 @@ def main(
     min_contour_area=MIN_CONTOUR_AREA,
     width=None,
     height=None,
+    show_boxes=True,
 ):
     window_name = "Webcam Motion Detector"
     camera = cv2.VideoCapture(camera_index)
@@ -74,14 +75,15 @@ def main(
                     threshold=threshold,
                     min_contour_area=min_contour_area,
                 )
-                for x, y, width, height in motion_regions:
-                    cv2.rectangle(
-                        frame,
-                        (x, y),
-                        (x + width - 1, y + height - 1),
-                        (0, 255, 0),
-                        2,
-                    )
+                if show_boxes:
+                    for x, y, width, height in motion_regions:
+                        cv2.rectangle(
+                            frame,
+                            (x, y),
+                            (x + width - 1, y + height - 1),
+                            (0, 255, 0),
+                            2,
+                        )
             status = "Motion detected" if motion_regions else "No motion"
             cv2.putText(
                 frame,
@@ -108,6 +110,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Detect motion from a webcam.")
     parser.add_argument(
         "--version", action="version", version=f"Webcam Motion Detector {VERSION}"
+    )
+    parser.add_argument(
+        "--no-boxes", action="store_true", help="hide motion rectangles"
     )
     parser.add_argument(
         "--camera",
@@ -140,4 +145,5 @@ if __name__ == "__main__":
         min_contour_area=arguments.min_area,
         width=arguments.width,
         height=arguments.height,
+        show_boxes=not arguments.no_boxes,
     )
