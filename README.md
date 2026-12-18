@@ -24,3 +24,5 @@ Run the automated motion-detection checks with:
 ```sh
 python -m unittest discover -s tests -v
 ```
+
+On Windows PowerShell, the same checks can be run with `./run_tests.ps1`.
