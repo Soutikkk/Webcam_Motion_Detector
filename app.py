@@ -48,6 +48,7 @@ def main(
     width=None,
     height=None,
     show_boxes=True,
+    show_status=True,
 ):
     window_name = "Webcam Motion Detector"
     camera = cv2.VideoCapture(camera_index)
@@ -94,6 +95,17 @@ def main(
                 (0, 255, 0) if motion_regions else (255, 255, 255),
                 2,
             )
+            if show_status:
+                status = "Motion detected" if motion_regions else "No motion"
+                cv2.putText(
+                    frame,
+                    status,
+                    (10, 30),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.8,
+                    (0, 255, 0) if motion_regions else (255, 255, 255),
+                    2,
+                )
             previous_gray = gray
 
             cv2.imshow(window_name, frame)
@@ -113,6 +125,11 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--no-boxes", action="store_true", help="hide motion rectangles"
+    )
+    parser.add_argument(
+        "--no-status",
+        action="store_true",
+        help="hide the motion status label in the preview",
     )
     parser.add_argument(
         "--camera",
@@ -146,4 +163,5 @@ if __name__ == "__main__":
         width=arguments.width,
         height=arguments.height,
         show_boxes=not arguments.no_boxes,
+        show_status=not arguments.no_status,
     )

@@ -13,6 +13,8 @@ python app.py --threshold 35 --min-area 800
 python app.py --version
 # Hide motion rectangles while keeping the status label
 python app.py --no-boxes
+# Hide the text status label
+python app.py --no-status
 # Request a wider, higher-resolution preview
 python app.py --width 1280 --height 720
 ```
