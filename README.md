@@ -11,6 +11,8 @@ python app.py --camera 1
 python app.py --threshold 35 --min-area 800
 # Show the app version
 python app.py --version
+# Hide motion rectangles while keeping the status label
+python app.py --no-boxes
 # Hide the text status label
 python app.py --no-status
 # Request a wider, higher-resolution preview
